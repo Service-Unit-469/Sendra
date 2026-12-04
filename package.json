@@ -29,7 +29,7 @@
     "@testing-library/dom": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "jsdom": "catalog:",
     "rimraf": "catalog:",
     "turbo": "catalog:",
