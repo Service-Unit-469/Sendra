@@ -4,6 +4,9 @@ export default $config({
   app(input) {
     return {
       name: process.env.SENDRA_APP_NAME ?? "sendra",
+      state: {
+        retention: 30,
+      },
       removal: input?.stage === "production" ? "retain" : "remove",
       protect: ["production"].includes(input?.stage),
       home: "aws",

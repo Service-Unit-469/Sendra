@@ -34,3 +34,9 @@ jobs:
         run: pnpm dlx sst-stage-prune@1.0.4 cleanup-pr-stages --pkg-mgr pnpm
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Configure SST asset retention
+        run: node scripts/configure-sst-asset-retention.mjs
+        env:
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          GH_TRUST_ROLE: ${{ secrets.GH_TRUST_ROLE }}
