@@ -250,8 +250,8 @@ catalogs:
       specifier: ^4.7.10
       version: 4.7.10
     hono:
-      specifier: 4.13.20
-      version: 4.13.20
+      specifier: 4.13.23
+      version: 4.13.23
     hono-pino:
       specifier: ^0.10.2
       version: 0.10.3
@@ -460,7 +460,7 @@ importers:
         version: 3.1185.0
       '@hono/zod-openapi':
         specifier: 'catalog:'
-        version: 1.4.0(hono@4.13.20)(zod@4.6.7)
+        version: 1.4.0(hono@4.13.23)(zod@4.6.7)
       '@service-unit-469/sendra-lib':
         specifier: workspace:*
         version: link:../lib
@@ -481,10 +481,10 @@ importers:
         version: 1.11.23
       hono:
         specifier: 'catalog:'
-        version: 4.13.20
+        version: 4.13.23
       hono-pino:
         specifier: 'catalog:'
-        version: 0.10.3(hono@4.13.20)(pino@10.4.0)
+        version: 0.10.3(hono@4.13.23)(pino@10.4.0)
       jsonwebtoken:
         specifier: 'catalog:'
         version: 9.0.3
@@ -3708,8 +3708,8 @@ packages:
       hono: '>=4.0.0'
       pino: '>=7.1.0'
 
-  hono@4.13.20:
-    resolution: {integrity: sha512-xo6gecEJQ+CjTtOUUbcLHE8CdRKMeF4qITe+DT+OhFnSUmZR/ZBa9XavAfiGh4HlukmlaHFdaK4dz5tkTYFNmA==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   hosted-git-info@7.0.2:
@@ -5948,17 +5948,17 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.3
 
-  '@hono/zod-openapi@1.4.0(hono@4.13.20)(zod@4.6.7)':
+  '@hono/zod-openapi@1.4.0(hono@4.13.23)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 8.5.0(zod@4.6.7)
-      '@hono/zod-validator': 0.8.0(hono@4.13.20)(zod@4.6.7)
-      hono: 4.13.20
+      '@hono/zod-validator': 0.8.0(hono@4.13.23)(zod@4.6.7)
+      hono: 4.13.23
       openapi3-ts: 4.6.0
       zod: 4.6.7
 
-  '@hono/zod-validator@0.8.0(hono@4.13.20)(zod@4.6.7)':
+  '@hono/zod-validator@0.8.0(hono@4.13.23)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.20
+      hono: 4.13.23
       zod: 4.6.7
 
   '@hookform/resolvers@7.0.3(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
@@ -7784,13 +7784,13 @@ snapshots:
 
   help-me@5.0.0: {}
 
-  hono-pino@0.10.3(hono@4.13.20)(pino@10.4.0):
+  hono-pino@0.10.3(hono@4.13.23)(pino@10.4.0):
     dependencies:
       defu: 6.1.7
-      hono: 4.13.20
+      hono: 4.13.23
       pino: 10.4.0
 
-  hono@4.13.20: {}
+  hono@4.13.23: {}
 
   hosted-git-info@7.0.2:
     dependencies:
