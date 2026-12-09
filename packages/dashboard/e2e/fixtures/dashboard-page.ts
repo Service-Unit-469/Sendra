@@ -103,7 +103,7 @@ export class DashboardPage {
   }
 
   async selectDropdownItem(dropdownAriaLabel: string, value?: string) {
-    const dropdownButton = this.page.getByLabel(dropdownAriaLabel);
+    const dropdownButton = this.page.getByRole("button", { name: dropdownAriaLabel });
     await expect(dropdownButton).toBeEnabled();
     await dropdownButton.click();
 
