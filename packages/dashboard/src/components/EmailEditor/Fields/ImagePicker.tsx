@@ -65,7 +65,7 @@ const ImagePicker: React.FC<ImagePickerProps> = ({ value, onChange, name, id, la
               aria-label={`Select ${asset.name}`}
             >
               {isImage ? (
-                <img src={asset.url} alt={asset.name} className="w-full h-full object-cover rounded" />
+                <img src={asset.url} alt={asset.name} className="w-full h-full object-cover rounded" loading="lazy" decoding="async" />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-2 bg-neutral-50">
                   <svg className="w-8 h-8 text-neutral-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

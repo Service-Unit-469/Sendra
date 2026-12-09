@@ -44,20 +44,6 @@ html {
     background: #171717 !important;
 }
 
-circle {
-    animation: moveCircle 10s linear infinite;
-}
-
-@keyframes moveCircle {
-    from {
-        stroke-dashoffset: 100%;
-    }
-
-    to {
-        stroke-dashoffset: 0%;
-    }
-}
-
 .revert-tailwind {
     all: initial;
 }

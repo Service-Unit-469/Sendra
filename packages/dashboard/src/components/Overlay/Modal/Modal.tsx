@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import type React from "react";
+import { useId } from "react";
+import { useDialogFocus } from "../../../lib/hooks/useDialogFocus";
 import { BlackButton } from "../../Buttons/BlackButton";
 import { SecondaryButton } from "../../Buttons/SecondaryButton";
 
@@ -18,10 +20,22 @@ export type ModalProps = {
 };
 
 export default function Modal({ title, description, isOpen, onToggle, onAction = () => {}, children, action, type, icon, hideActionButtons = false }: ModalProps) {
+  const titleId = useId();
+  const descriptionId = useId();
+  const dialogRef = useDialogFocus<HTMLDivElement>(isOpen, onToggle);
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-20 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div
+          ref={dialogRef}
+          className="fixed inset-0 z-20 overflow-y-auto"
+          aria-labelledby={titleId}
+          aria-describedby={description ? descriptionId : undefined}
+          role="dialog"
+          aria-modal="true"
+          tabIndex={-1}
+        >
           <div className="flex min-h-screen items-end justify-center px-4 pb-20 pt-4 text-center sm:block sm:p-0">
             <motion.div
               initial={{ opacity: 0 }}
@@ -45,14 +59,15 @@ export default function Modal({ title, description, isOpen, onToggle, onAction =
               className="relative z-40 inline-block transform overflow-hidden rounded-lg border border-black border-opacity-5 bg-white px-8 py-10 text-left align-bottom shadow-2xl sm:my-8 sm:w-full sm:max-w-2xl sm:align-middle"
             >
               {onToggle && (
-                <div className="absolute right-0 top-0 hidden p-8 sm:block">
+                <div className="absolute right-0 top-0 p-4 sm:p-8">
                   <button
                     onClick={(e) => {
                       e.preventDefault();
                       onToggle();
                     }}
                     type="button"
-                    className="rounded-md bg-white text-neutral-400 transition hover:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    className="flex h-11 w-11 items-center justify-center rounded-md bg-white text-neutral-600 transition hover:text-neutral-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    data-dialog-initial-focus
                   >
                     <span className="sr-only">Close</span>
 
@@ -104,8 +119,14 @@ export default function Modal({ title, description, isOpen, onToggle, onAction =
 
                 <div className="mt-3 flex-1 sm:ml-4 sm:mt-0 sm:text-left">
                   <div className={"mb-3"}>
-                    <p className={"text-lg font-semibold text-neutral-800"}>{title}</p>
-                    <p className={"text-sm text-neutral-500"}>{description}</p>
+                    <h2 id={titleId} className="text-lg font-semibold text-neutral-800" tabIndex={-1} data-dialog-initial-focus={!onToggle || undefined}>
+                      {title}
+                    </h2>
+                    {description && (
+                      <p id={descriptionId} className="text-sm text-neutral-500">
+                        {description}
+                      </p>
+                    )}
                   </div>
                   {children}
                 </div>
