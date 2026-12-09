@@ -283,8 +283,8 @@ catalogs:
       specifier: ^0.2.0
       version: 0.2.0
     p-map:
-      specifier: ^7.0.4
-      version: 7.0.5
+      specifier: ^7.1.2
+      version: 7.1.2
     papaparse:
       specifier: ^5.7.0
       version: 5.7.0
@@ -674,7 +674,7 @@ importers:
         version: 0.2.0
       p-map:
         specifier: 'catalog:'
-        version: 7.0.5
+        version: 7.1.2
       papaparse:
         specifier: 'catalog:'
         version: 5.7.0
@@ -4308,8 +4308,8 @@ packages:
   outvariant@1.4.3:
     resolution: {integrity: sha512-+Sl2UErvtsoajRDKCE5/dBz4DIvHXQQnAxtQTF04OJxY0+DyZXSo5P5Bb7XYWOh81syohlYL24hbDwxedPUJCA==}
 
-  p-map@7.0.5:
-    resolution: {integrity: sha512-e8vJF4XdVkzqqSHguEMz41mQO1wKwxKm5ENrUJQUu9kLDCtn83cxbyHZcszr4QC5zEA7WffRRC4gsTecC7J9oA==}
+  p-map@7.1.2:
+    resolution: {integrity: sha512-pwkZBFsy3HUZPeQjWLqYeSxW7tZS+3sCitdRIaEgnib19IJOsZIlNfsKr7yHr9pYpJQTbTkzboRLvngjgjv7ag==}
     engines: {node: '>=18'}
 
   package-json-from-dist@1.0.1:
@@ -8310,7 +8310,7 @@ snapshots:
 
   outvariant@1.4.3: {}
 
-  p-map@7.0.5: {}
+  p-map@7.1.2: {}
 
   package-json-from-dist@1.0.1: {}
 
