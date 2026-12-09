@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, FileImage, Home, LayoutTemplate, LineChart, LogOut, MessageCircle, Send, Settings, TerminalSquare, User, Users2, Workflow, X } from "lucide-react";
-import React, { type ReactElement, useEffect, useMemo, useState } from "react";
+import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SendraLogo from "../../../icons/SendraLogo";
 import { useCurrentProjectSms } from "../../../lib/hooks/projects";
+import { useDialogFocus } from "../../../lib/hooks/useDialogFocus";
 import ProjectSelector from "../ProjectSelector/ProjectSelector";
 
 type SidebarLinkType = {
@@ -84,7 +85,7 @@ function SidebarLink({ to, text, icon }: SidebarLinkType) {
       key={to}
       to={to}
       className={`${
-        active ? "cursor-default bg-neutral-100 text-neutral-700" : "cursor-pointer text-neutral-400 hover:bg-neutral-50 hover:text-neutral-700"
+        active ? "cursor-default bg-neutral-100 text-neutral-700" : "cursor-pointer text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
       } flex items-center gap-x-3 rounded p-2 text-sm font-medium transition ease-in-out`}
     >
       <div className="flex h-5 w-5 items-center justify-center">{icon}</div>
@@ -99,7 +100,8 @@ function SidebarLink({ to, text, icon }: SidebarLinkType) {
  * @param root0.onSidebarVisibilityChange
  */
 export default function Sidebar({ mobileOpen, onSidebarVisibilityChange, wideLayout }: SidebarProps) {
-  const projectSelectorRef = React.createRef<HTMLDivElement>();
+  const projectSelectorRef = useRef<HTMLDivElement>(null);
+  const mobileDialogRef = useDialogFocus<HTMLDivElement>(mobileOpen, onSidebarVisibilityChange);
   const [projectSelectorOpen, setProjectSelectorOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => setExpanded(!wideLayout), [wideLayout]);
@@ -125,6 +127,7 @@ export default function Sidebar({ mobileOpen, onSidebarVisibilityChange, wideLay
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            ref={mobileDialogRef}
             initial={{ opacity: 0, x: -100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -100 }}
@@ -132,14 +135,24 @@ export default function Sidebar({ mobileOpen, onSidebarVisibilityChange, wideLay
             className="fixed inset-0 z-40 flex w-full md:hidden"
             role="dialog"
             aria-modal="true"
+            aria-label="Main navigation"
+            tabIndex={-1}
           >
-            <motion.div animate={{ opacity: [0, 1] }} transition={{ ease: "easeOut", duration: 0.15 }} className="fixed inset-0 bg-neutral-600 bg-opacity-75" aria-hidden={!mobileOpen} />
+            <motion.div
+              animate={{ opacity: [0, 1] }}
+              transition={{ ease: "easeOut", duration: 0.15 }}
+              className="fixed inset-0 bg-neutral-600 bg-opacity-75"
+              aria-hidden="true"
+              onClick={onSidebarVisibilityChange}
+            />
 
             <div className="relative flex h-full w-full max-w-xs flex-1 flex-col bg-white">
               <div className="absolute right-0 top-0 -mr-12 pt-2">
                 <button
-                  className="ml-1 flex h-10 w-10 items-center justify-center rounded-full focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-white"
+                  className="ml-1 flex h-11 w-11 items-center justify-center rounded-full focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-white"
                   onClick={() => onSidebarVisibilityChange()}
+                  data-dialog-initial-focus
+                  type="button"
                 >
                   <span className="sr-only">Close sidebar</span>
                   <X />
@@ -234,7 +247,7 @@ export default function Sidebar({ mobileOpen, onSidebarVisibilityChange, wideLay
                 <div className="flex-0 mb-4 w-full space-y-1 bg-white px-2">
                   <Link
                     to="/auth/logout"
-                    className="flex cursor-pointer items-center gap-x-3 rounded-sm p-2 text-sm font-medium text-neutral-400 transition ease-in-out hover:bg-neutral-50 hover:text-neutral-700"
+                    className="flex cursor-pointer items-center gap-x-3 rounded-sm p-2 text-sm font-medium text-neutral-600 transition ease-in-out hover:bg-neutral-50 hover:text-neutral-900"
                   >
                     <div className="flex h-5 w-5 items-center justify-center">
                       <LogOut />

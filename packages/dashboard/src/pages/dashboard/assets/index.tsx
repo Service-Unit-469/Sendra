@@ -101,7 +101,7 @@ export default function Index() {
                     <div className="flex w-full items-start justify-between space-x-4 p-6">
                       {isImage ? (
                         <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-sm border border-neutral-200">
-                          <img src={asset.url} alt={asset.name} className="h-full w-full object-cover" width={80} height={80} />
+                          <img src={asset.url} alt={asset.name} className="h-full w-full object-cover" width={80} height={80} loading="lazy" decoding="async" />
                         </div>
                       ) : (
                         <span className="inline-flex flex-shrink-0 rounded-sm bg-neutral-100 p-3 text-neutral-800 ring-4 ring-white">
