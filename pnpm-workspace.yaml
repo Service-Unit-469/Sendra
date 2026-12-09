@@ -14,7 +14,7 @@ catalog:
   '@babel/core': ^8.1.5
   '@biomejs/biome': ^2.6.8
   '@codemirror/lang-json': ^6.0.2
-  '@hono/zod-openapi': ^1.4.0
+  '@hono/zod-openapi': ^1.6.4
   '@hookform/resolvers': ^7.0.2
   '@measured/puck': ^0.20.2
   '@playwright/test': 1.65.2
