@@ -107,7 +107,7 @@ catalog:
   react-error-boundary: ^6.1.6
   react-hook-form: ^7.92.0
   react-router-dom: ^7.17.0
-  react-window: ^2.3.0
+  react-window: ^2.5.5
   recharts: ^3.10.1
   rimraf: ^6.1.4
   sonner: ^2.0.8
