@@ -31,7 +31,7 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Prune stale SST stages
-        run: pnpm dlx sst-stage-prune@1.0.4 cleanup-pr-stages --pkg-mgr pnpm
+        run: pnpm dlx sst-stage-prune@1.0.5 cleanup-pr-stages --pkg-mgr pnpm
         env:
           GH_TOKEN: ${{ github.token }}
 
