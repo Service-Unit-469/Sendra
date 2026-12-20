@@ -95,7 +95,7 @@ catalog:
   mail-mime-builder: ^1.0.4
   msw: ^3.0.6
   nprogress: ^0.2.0
-  p-map: ^7.0.4
+  p-map: ^7.1.2
   papaparse: ^5.7.0
   pick-port: ^2.2.0
   pino: 10.4.0
