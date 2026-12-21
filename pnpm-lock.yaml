@@ -286,8 +286,8 @@ catalogs:
       specifier: ^7.1.2
       version: 7.1.2
     papaparse:
-      specifier: ^5.7.0
-      version: 5.7.0
+      specifier: ^5.7.1
+      version: 5.7.2
     pick-port:
       specifier: ^2.2.0
       version: 2.2.1
@@ -677,7 +677,7 @@ importers:
         version: 7.1.2
       papaparse:
         specifier: 'catalog:'
-        version: 5.7.0
+        version: 5.7.2
       prettier:
         specifier: 'catalog:'
         version: 3.10.2
@@ -4302,8 +4302,8 @@ packages:
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
 
-  papaparse@5.7.0:
-    resolution: {integrity: sha512-qBGxg/7Q3Kl9Wfhrz2Z74UnvnHTXLNG6jmKJFeBvP2+y4lV7So+7SR62+Zd47JvdrCkX+nDcnr0ObPzek/+6RA==}
+  papaparse@5.7.2:
+    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
 
   parse5@8.0.1:
     resolution: {integrity: sha512-z1e/HMG90obSGeidlli3hj7cbocou0/wa5HacvI3ASx34PecNjNQeaHNo5WIZpWofN9kgkqV1q5YvXe3F0FoPw==}
@@ -8298,7 +8298,7 @@ snapshots:
 
   package-json-from-dist@1.0.1: {}
 
-  papaparse@5.7.0: {}
+  papaparse@5.7.2: {}
 
   parse5@8.0.1:
     dependencies:
