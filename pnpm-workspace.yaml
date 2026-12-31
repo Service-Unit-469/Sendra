@@ -50,7 +50,7 @@ catalog:
   '@testing-library/dom': ^10.4.2
   '@testing-library/jest-dom': ^8.0.0
   '@testing-library/react': ^16.3.3
-  '@testing-library/user-event': ^14.6.13
+  '@testing-library/user-event': ^14.6.15
   '@tippyjs/react': ^4.2.6
   '@tiptap/extension-color': ^3.35.3
   '@tiptap/extension-image': ^3.35.3
